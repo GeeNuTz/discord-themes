@@ -56,8 +56,8 @@ carry only the palette, generated from the desktop stylesheet so the two can't d
 | **Aetheris** | [`Aetheris/`](Aetheris/) | 3 builds: Aetheris, Aetheris BG, Aetheris Deep | 3 manifests, one per build | violet / indigo, AsterionVT's |
 | **Comfy** | [`Comfy/`](Comfy/) | `ComfyDeep.theme.css` | `ComfyDeep-Revenge.json` | teal on near-black navy, from Comfy's `Deep` |
 
-![Aetheris](Aetheris/docs/screenshots/aetheris.jpg)
-![Comfy](Comfy/docs/screenshots/comfy-deep.jpg)
+![Aetheris](docs/screenshots/aetheris.jpg)
+![Comfy](docs/screenshots/comfy-deep.jpg)
 
 ## Layout
 
