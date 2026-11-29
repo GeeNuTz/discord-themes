@@ -151,6 +151,19 @@ npm run verify    # that theme's artifact gate
 | **Quinxxxx** | The Meloso typeface used by Aetheris. |
 | **Revenge** | The mobile client and its theme format, which this repo targets. |
 
+## Credits & thanks
+
+The desktop builds are customisations of **ClearVision v7**, imported at runtime — not standalone
+themes. Mobile builds target **Revenge**; desktop targets **Vesktop / Vencord**. Full table with
+licences: [`CREDITS.md`](CREDITS.md).
+
+- [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) — base desktop theme, imported
+- [Vesktop](https://vesktop.vencord.dev) / [Vencord](https://vencord.dev) — desktop clients
+- [Revenge](https://revenge-mod.dev) — mobile client
+
+Thanks to the ClearVision maintainers for keeping the variable surface documented, and to Vencord,
+Vesktop and Revenge for making theme injection possible at all.
+
 ## License
 
 MIT for this collection's own code and docs — see [LICENSE](LICENSE). Palettes belong to their
