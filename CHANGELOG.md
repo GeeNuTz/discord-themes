@@ -1,9 +1,9 @@
 # Changelog
 
 Themes are versioned per theme, not per repository: Aetheris and Comfy Deep move independently, and
-`themes-v1.0.0` is the bundle that collects whatever each of them currently ships.
+`[1.0.0]` is the bundle that collects whatever each of them currently ships.
 
-## themes-v1.0.1 — 2026-12-10 · bundle
+## [1.0.1] - 2026-12-10
 
 Documentation and evidence release; no theme file changed.
 
@@ -11,7 +11,7 @@ Documentation and evidence release; no theme file changed.
 - README rebuilt to the project standard; screenshots, credits and the evidence ledger linked from it.
 - `CREDITS.md` added: ClearVision (Aetheris base), Vencord/Vesktop and Revenge as hosts.
 
-## themes-v1.0.0 — 2026-11-23 · bundle
+## [1.0.0] - 2026-11-23
 
 First bundle release: every build in the repository, in one place.
 
@@ -22,7 +22,7 @@ First bundle release: every build in the repository, in one place.
 Desktop install: paste a `.theme.css` raw URL into *Themes → Online Themes* (Vencord / Vesktop).
 Mobile install: paste a `*-Revenge.json` raw URL into Revenge.
 
-## comfy-deep-v1.0.1 — 2026-11-22
+## [1.0.1] - 2026-11-22 (Comfy Deep)
 
 - Fixed contrast on the muted text used in the member list and the composer placeholder.
 - Revenge manifest brought in line with the Aetheris one (same keys, same load order).
