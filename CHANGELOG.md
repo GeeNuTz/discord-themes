@@ -22,7 +22,7 @@ First bundle release: every build in the repository, in one place.
 Desktop install: paste a `.theme.css` raw URL into *Themes → Online Themes* (Vencord / Vesktop).
 Mobile install: paste a `*-Revenge.json` raw URL into Revenge.
 
-## [1.0.1] - 2026-11-22 (Comfy Deep)
+## comfy-deep-v1.0.1 - 2026-11-22
 
 - Fixed contrast on the muted text used in the member list and the composer placeholder.
 - Revenge manifest brought in line with the Aetheris one (same keys, same load order).
