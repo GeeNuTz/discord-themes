@@ -1,85 +1,76 @@
-# Discord Themes
+# 📦 Discord Themes
 
-**One repository, one folder per theme. Each theme ships a desktop build (for Vesktop / Vencord)
-and a mobile build (for Revenge), generated from the same palette.**
+> One repository, one folder per theme. Each theme ships a desktop build for Vesktop / Vencord and a
+> mobile build for Revenge, generated from the same palette.
 
-```
-Aetheris/     Aetheris, Aetheris BG, Aetheris Deep + one Revenge manifest each
-Comfy/        Comfy Deep + its Revenge manifest
-```
+## 🚀 Key Features
 
+- **One palette, two clients:** the desktop `.theme.css` and the mobile `-Revenge.json` are generated
+  from the same source, so the two cannot drift apart.
+- **Built on ClearVision v7:** the desktop files override colour and canvas only — layout, spacing
+  and component styling come from ClearVision, imported at runtime.
+- **Contrast is measured, not eyeballed:** every theme recomputes WCAG contrast for each text/surface
+  pair against the brightest pixel its own background can produce; a pair under 4.5:1 fails the
+  build.
+- **Install by URL:** every build is a release asset, so a theme is added by link — no download, no
+  file management.
+- **Self-contained folders:** `cd <theme> && npm test` works on its own, and nothing in one theme
+  imports from another.
+- **LAN install for mobile:** `npm run serve` publishes only the released theme files to a phone on
+  the same network, for repositories with no public raw URL.
 
-## Download / install
+## 🖼️ Screenshots
+
+**Aetheris** — violet / indigo, three desktop builds and three mobile manifests.
+
+![Aetheris](docs/screenshots/aetheris.jpg)
+
+**Comfy Deep** — teal on near-black navy, one desktop build and one mobile manifest.
+
+![Comfy](docs/screenshots/comfy-deep.jpg)
+
+Both previews are generated palette previews: the layout in them is a mock, the colours are the
+build's own.
+
+## 🛠️ Architecture & Tech Stack
+
+| Component | Technology | Purpose |
+| :--- | :--- | :--- |
+| Desktop build | CSS, with ClearVision v7 imported at runtime | colour and canvas variables layered over ClearVision's interface |
+| Mobile build | Revenge manifest JSON (`spec: 2`) | the same palette as a JSON colour map |
+| Palette source | `<theme>/src/palettes/*.css`, `<theme>/src/theme.template.css` | the one place a colour is written |
+| Variants | `<theme>/src/variants.json` | name, file name and description of each build |
+| Generator | Node.js — `<theme>/tools/build.mjs`, `build-revenge.mjs` | renders `src/` into the shipped `.theme.css` and `-Revenge.json` |
+| Contrast tests | `node --test test/theme.test.js` | WCAG recomputation against the brightest background pixel |
+| Reports and previews | `<theme>/tools/report.mjs`, `preview.mjs` | `docs/CONTRAST.md` and the `docs/preview*.html` behind the screenshots |
+| Publish gate | root `tools/verify.mjs`, `tools/all.mjs` | every suite, artifact drift, versions, secrets, README images, git state |
+| LAN server | `tools/serve.mjs` | read-only HTTP on port 8099 for phone installs |
+| CI | `.github/workflows/ci.yml` | runs `npm test` on every push and pull request |
+
+## ⚙️ Quick Start & Installation
 
 Every build is published as a release asset — add it by link, no download needed.
 
 **[Aetheris 5.3.1](https://github.com/GeeNuTz/discord-themes/releases/tag/aetheris-v5.3.1)** · **[Comfy Deep 1.0.1](https://github.com/GeeNuTz/discord-themes/releases/tag/comfy-deep-v1.0.1)**
 
 | Build | Desktop — `.theme.css` | Mobile — Revenge |
-|---|---|---|
+| :--- | :--- | :--- |
 | Aetheris | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris.theme.css` | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris-Revenge.json` |
 | Aetheris BG | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris-BG.theme.css` | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris-BG-Revenge.json` |
 | Aetheris Deep | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris-Deep.theme.css` | `https://github.com/GeeNuTz/discord-themes/releases/download/aetheris-v5.3.1/Aetheris-Deep-Revenge.json` |
 | Comfy Deep | `https://github.com/GeeNuTz/discord-themes/releases/download/comfy-deep-v1.0.1/ComfyDeep.theme.css` | `https://github.com/GeeNuTz/discord-themes/releases/download/comfy-deep-v1.0.1/ComfyDeep-Revenge.json` |
 
-Desktop: paste the `.theme.css` URL into *Themes → Online Themes* (Vencord / Vesktop) or the
-BetterDiscord theme folder as a link. Mobile: paste the `*-Revenge.json` URL into Revenge.
+Desktop: paste the `.theme.css` URL into *Themes → Online Themes* (Vencord / Vesktop) or add it as a
+link in the BetterDiscord theme folder. Mobile: paste the `*-Revenge.json` URL into Revenge.
 
-## These themes are built on ClearVision — not standalone
+### Desktop — copy the file instead
 
-To be plain about it: the desktop files are **customisations of ClearVision v7**, they do not
-replace it. Every `.theme.css` here starts with
-
-```css
-@import url("https://clearvision.github.io/ClearVision-v7/main.css");
-@import url("https://clearvision.github.io/ClearVision-v7/vencord.css");
+```bash
+cp Aetheris/Aetheris.theme.css ~/.config/Vencord/themes/
 ```
-
-and then overrides colour variables. So the split is:
-
-| ClearVision v7 | This repository |
-|---|---|
-| layout, spacing, rounded rails, component styling — the interface itself | colour, canvas, type stack — no layout rules of its own |
-| fetched by the client at runtime from `clearvision.github.io` | shipped as one file per build |
-
-ClearVision is the ClearVision Team's code under Apache-2.0. This repo does not copy, fork or vendor
-it — nothing of theirs lives in this checkout; the client downloads it when the theme loads. That is
-also why a theme needs that host: with ClearVision unreachable the file still applies, but you get a
-plain recoloured Discord without ClearVision's layout, not an error.
-
-Mobile is the same idea one step removed: Revenge builds Discord's interface itself, and a theme
-there is a JSON colour map (`spec: 2`). No ClearVision involved — which is why the mobile builds
-carry only the palette, generated from the desktop stylesheet so the two can't drift.
-
-| Theme | Folder | Desktop | Mobile | Palette |
-|---|---|---|---|---|
-| **Aetheris** | [`Aetheris/`](Aetheris/) | 3 builds: Aetheris, Aetheris BG, Aetheris Deep | 3 manifests, one per build | violet / indigo, AsterionVT's |
-| **Comfy** | [`Comfy/`](Comfy/) | `ComfyDeep.theme.css` | `ComfyDeep-Revenge.json` | teal on near-black navy, from Comfy's `Deep` |
-
-![Aetheris](docs/screenshots/aetheris.jpg)
-![Comfy](docs/screenshots/comfy-deep.jpg)
-
-## Layout
-
-```
-<theme>/
-  <Theme>.theme.css        the shipped desktop theme (ClearVision v7)
-  <Theme>-Revenge.json     the shipped mobile theme (Revenge, spec 2)
-  src/                     palette + template the two artifacts are generated from
-  test/                    the contract: structure, contrast, drift
-  tools/                   build / report / preview / verify
-  docs/                    generated contrast report, previews, screenshots
-  README.md CHANGELOG.md version.json package.json
-tools/                     collection-level runner and publish gate
-```
-
-Each folder is self-contained: `cd <theme> && npm test` works on its own, and nothing in one theme
-imports from another. The root only aggregates.
-
-## Install
 
 | Client | What to copy | Where |
-|---|---|---|
+| :--- | :--- | :--- |
 | Vesktop / Vencord (Linux) | `<Theme>.theme.css` | `~/.config/Vencord/themes/` |
 | Vesktop / Vencord (Windows) | `<Theme>.theme.css` | `%APPDATA%\Vencord\themes` |
 | Vesktop (Flatpak) | `<Theme>.theme.css` | `~/.var/app/dev.vencord.Vesktop/config/Vencord/themes/` |
@@ -88,10 +79,48 @@ imports from another. The root only aggregates.
 Then **Settings → Themes** on desktop and toggle it on. The list entry is the `@name` inside the
 file, not the filename — so two files with the same `@name` are indistinguishable.
 
-### Mobile without a public repo
+## Themes in this repository
 
-Revenge installs a theme from a URL, and a private repo has no raw URL a phone can read. Serve the
-release files from this machine instead — same Wi-Fi, nothing public:
+```
+Aetheris/     Aetheris, Aetheris BG, Aetheris Deep + one Revenge manifest each
+Comfy/        Comfy Deep + its Revenge manifest
+```
+
+| Theme | Folder | Desktop | Mobile | Palette |
+| :--- | :--- | :--- | :--- | :--- |
+| **Aetheris** | [`Aetheris/`](Aetheris/) | 3 builds: Aetheris, Aetheris BG, Aetheris Deep | 3 manifests, one per build | violet / indigo, AsterionVT's |
+| **Comfy** | [`Comfy/`](Comfy/) | `ComfyDeep.theme.css` | `ComfyDeep-Revenge.json` | teal on near-black navy, from Comfy's `Deep` |
+
+## ClearVision v7 is the base
+
+The desktop files are **customisations of ClearVision v7**, not standalone themes. Every
+`.theme.css` starts with
+
+```css
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/vencord.css");
+```
+
+and then overrides colour variables. The split is:
+
+| ClearVision v7 | This repository |
+| :--- | :--- |
+| layout, spacing, rounded rails, component styling — the interface itself | colour, canvas, type stack — no layout rules of its own |
+| fetched by the client at runtime from `clearvision.github.io` | shipped as one file per build |
+
+ClearVision is the ClearVision Team's code under Apache-2.0. This repository does not copy, fork or
+vendor it — nothing of theirs lives in this checkout; the client downloads it when the theme loads.
+That is also why a theme needs that host: with ClearVision unreachable the file still applies, but
+you get a plain recoloured Discord without ClearVision's layout, not an error.
+
+Mobile is the same idea one step removed: Revenge builds Discord's interface itself, and a theme
+there is a JSON colour map (`spec: 2`). No ClearVision involved — which is why the mobile builds
+carry only the palette, generated from the desktop stylesheet so the two cannot drift.
+
+## Mobile without a public repo
+
+Revenge installs a theme from a URL, and a private repository has no raw URL a phone can read. Serve
+the release files from this machine instead — same Wi-Fi, nothing public:
 
 ```bash
 npm run serve            # http://<your-lan-ip>:8099/  (npm run serve -- 9000 for another port)
@@ -110,9 +139,26 @@ the theme's own `brightness()` filter. A pair under 4.5:1 fails the build. Repor
 `<theme>/docs/CONTRAST.md` and are generated, never hand-written.
 
 | Theme | Checks |
-|---|---|
+| :--- | :--- |
 | Aetheris | 68 — three builds + three mobile manifests |
 | Comfy | 24 — stylesheet + mobile manifest |
+
+## Layout
+
+```
+<theme>/
+  <Theme>.theme.css        the shipped desktop theme (ClearVision v7)
+  <Theme>-Revenge.json     the shipped mobile theme (Revenge, spec 2)
+  src/                     palette + template the two artifacts are generated from
+  test/                    the contract: structure, contrast, drift
+  tools/                   build / report / preview / verify
+  docs/                    generated contrast report, previews, screenshots
+  README.md CHANGELOG.md version.json package.json
+tools/                     collection-level runner and publish gate
+```
+
+Each folder is self-contained: `cd <theme> && npm test` works on its own, and nothing in one theme
+imports from another. The root only aggregates.
 
 ## Development
 
@@ -124,7 +170,7 @@ npm run verify    # the publish gate: all suites, artifact drift, versions, secr
 Per theme:
 
 ```bash
-cd comfy-deep
+cd Comfy
 npm run build     # src/ -> the shipped .css and .json
 npm test
 npm run report    # docs/CONTRAST.md
@@ -141,31 +187,30 @@ npm run verify    # that theme's artifact gate
 4. Add a row to the table above and a folder link.
 5. `cd .. && npm test && npm run verify` before committing.
 
-## Credits
+## 🤝 Credits & Acknowledgments
 
-| Whose work | What |
-|---|---|
-| **AsterionVT** | The Aetheris palette and the original 4.0.0 theme (kept verbatim in `aetheris/docs/legacy/`). |
-| **Comfy Themes** | The `Deep` colourscheme from [Comfy for Spicetify](https://github.com/Comfy-Themes/Spicetify). The Comfy Deep port is their design, not mine. |
-| **ClearVision Team** | ClearVision v7 (Apache-2.0), the interface every desktop build is built on. Imported at runtime; not copied or vendored here. |
-| **Quinxxxx** | The Meloso typeface used by Aetheris. |
-| **Revenge** | The mobile client and its theme format, which this repo targets. |
-
-## Credits & thanks
-
-The desktop builds are customisations of **ClearVision v7**, imported at runtime — not standalone
-themes. Mobile builds target **Revenge**; desktop targets **Vesktop / Vencord**. Full table with
-licences: [`CREDITS.md`](CREDITS.md).
-
-- [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) — base desktop theme, imported
-- [Vesktop](https://vesktop.vencord.dev) / [Vencord](https://vencord.dev) — desktop clients
-- [Revenge](https://revenge-mod.dev) — mobile client
-
-Thanks to the ClearVision maintainers for keeping the variable surface documented, and to Vencord,
-Vesktop and Revenge for making theme injection possible at all.
+- **[ClearVision v7](https://github.com/ClearVision/ClearVision-v7)** — the ClearVision Team. The base
+  desktop theme: layout, spacing, rounded rails and component styling, imported at runtime under
+  Apache-2.0. Not copied, forked or vendored here.
+- **[Vesktop](https://vesktop.vencord.dev)** / **[Vencord](https://vencord.dev)** — the Vencord
+  project. The desktop clients every `.theme.css` build targets.
+- **[Revenge](https://revenge-mod.dev)** — Revenge. The mobile client and its JSON theme format
+  (`spec: 2`) that the `-Revenge.json` builds target.
+- **AsterionVT** — the Aetheris palette and the original 4.0.0 theme, kept verbatim in
+  [`Aetheris/docs/legacy/`](Aetheris/docs/legacy/).
+- **Comfy Themes** — the `Deep` colourscheme from
+  [Comfy for Spicetify](https://github.com/Comfy-Themes/Spicetify). The Comfy Deep port is their
+  design.
+- **Quinxxxx** — the Meloso typeface used by Aetheris.
 
 ## License
 
-MIT for this collection's own code and docs — see [LICENSE](LICENSE). Palettes belong to their
-authors (see Credits). ClearVision v7 is the ClearVision Team's, Apache-2.0, and is not
-redistributed here. Nothing third-party is vendored in this repository.
+MIT for this collection's own code and docs — see [`LICENSE`](LICENSE). Palettes belong to their
+authors (see Credits). ClearVision v7 is the ClearVision Team's, Apache-2.0, and is not redistributed
+here. Nothing third-party is vendored in this repository.
+
+## Changelog
+
+Themes are versioned per theme — Aetheris and Comfy Deep move independently, and the `themes-v*` tags
+collect whatever each of them currently ships. Every release is listed in
+[`CHANGELOG.md`](CHANGELOG.md).
